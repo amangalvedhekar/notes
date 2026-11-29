@@ -5,6 +5,7 @@
 - [x] Registration
 - [ ] Login
 - [ ] Forgot Password
+- [x] Logout
 - [ ] AWS CDK setup for Cognito
 - [ ] Unit test with Jest
 - [ ] Integration testing with Detox

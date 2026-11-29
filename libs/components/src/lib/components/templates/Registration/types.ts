@@ -4,6 +4,7 @@ export type RegistrationProps = {
   heading: string | ReactNode;
   subheading: string | ReactNode;
   onConfirmationRequired?: (username: string) => void;
+  loginLink?: ReactNode;
 };
 
 export type FormValues = {

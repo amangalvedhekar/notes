@@ -1,8 +1,8 @@
 //#region Imports
 import { useState } from 'react';
 import { ScrollView } from 'react-native';
-import { H2, H1, YStack } from 'tamagui';
-import { Button, Checkbox, Paragraph } from '../../atoms';
+import { H2, H1 } from 'tamagui';
+import { Button, Checkbox, Paragraph, YStack, } from '../../atoms';
 import { Hide, Lock, Profile, Show, Unlock } from '../../icons';
 import { InputWithLabel } from '../../molecules';
 import { LiveValidation } from '../LiveValidation';
@@ -24,6 +24,7 @@ export const Registration = ({
   heading,
   subheading,
   onConfirmationRequired,
+  loginLink,
 }: RegistrationProps) => {
   //#region State
   const [values, setValues] = useState<FormValues>(initialValues);
@@ -214,6 +215,15 @@ export const Registration = ({
           >
             Register
           </Button>
+          {loginLink ? (
+            <Paragraph
+              testID={registrationIds.loginPrompt}
+              marginHorizontal="$2"
+              textAlign="center"
+            >
+              Already have an account? {loginLink}
+            </Paragraph>
+          ) : null}
         </YStack>
       </YStack>
     </ScrollView>

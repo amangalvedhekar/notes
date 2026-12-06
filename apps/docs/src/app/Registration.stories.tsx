@@ -1,5 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AuthContext, Registration } from '@amangalvedhekar/components';
+import { fn } from 'storybook/test';
+
+const onLoginPress = fn().mockName('onLoginPress');
+
+const LoginLink = () => (
+  <a
+    href="/login"
+    onClick={(event) => {
+      event.preventDefault();
+      onLoginPress();
+    }}
+  >
+    Log in
+  </a>
+);
 
 const mockAuthContextValue = {
   register: async () => undefined as never,
@@ -46,6 +61,6 @@ export const Default: Story = {
   args: {
     heading: 'Registration',
     subheading: 'Create an account',
-    loginLink: <a href="#">Log in</a>,
+    loginLink: <LoginLink />,
   },
 };

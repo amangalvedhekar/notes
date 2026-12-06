@@ -6,6 +6,7 @@ import {
 } from 'react';
 import { Platform } from 'react-native';
 import { Button, Paragraph, Input, XStack, YStack, type InputProps } from '../atoms';
+import { FeedbackMessage } from './FeedbackMessage';
 
 const DEFAULT_LENGTH = 6;
 const INPUT_GAP = 8;
@@ -47,6 +48,7 @@ export interface OneTimePasswordProps {
   onSubmit?: (value: string) => void;
   readOnly?: boolean;
   secureTextEntry?: boolean;
+  successMessage?: string;
   submitDisabled?: boolean;
   submitLabel?: string;
   testID?: string;
@@ -75,6 +77,7 @@ export const OneTimePassword = forwardRef<OneTimePasswordRef, OneTimePasswordPro
       onSubmit,
       readOnly = false,
       secureTextEntry = false,
+      successMessage,
       submitDisabled = false,
       submitLabel = 'Verify',
       testID = 'one-time-password',
@@ -183,7 +186,6 @@ export const OneTimePassword = forwardRef<OneTimePasswordRef, OneTimePasswordPro
               readOnly={readOnly}
               secureTextEntry={secureTextEntry}
               selectTextOnFocus
-              size="$5"
               testID={`${testID}-input-${index}`}
               textAlign="center"
               value={sanitizedValue[index] ?? ''}
@@ -193,9 +195,21 @@ export const OneTimePassword = forwardRef<OneTimePasswordRef, OneTimePasswordPro
         </XStack>
 
         {errorMessage && (
-          <Paragraph color="$red10" textAlign="center" testID={`${testID}-error`}>
-            {errorMessage}
-          </Paragraph>
+          <FeedbackMessage
+            centered
+            message={errorMessage}
+            type="error"
+            testID={`${testID}-error`}
+          />
+        )}
+
+        {successMessage && !errorMessage && (
+          <FeedbackMessage
+            centered
+            message={successMessage}
+            type="success"
+            testID={`${testID}-success`}
+          />
         )}
 
         {onSubmit && (

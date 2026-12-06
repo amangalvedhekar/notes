@@ -5,6 +5,13 @@ import {
   Registration,
 } from '@amangalvedhekar/components';
 import { View } from 'react-native';
+import { fn } from 'storybook/test';
+
+const onLoginPress = fn().mockName('onLoginPress');
+
+const LoginLink = () => (
+  <Paragraph onPress={onLoginPress}>Log in</Paragraph>
+);
 
 const mockAuthContextValue = {
   register: async () => undefined as never,
@@ -41,6 +48,6 @@ export const Default: Story = {
   args: {
     heading: 'Registration',
     subheading: 'Create an account',
-    loginLink: <Paragraph onPress={() => undefined}>Log in</Paragraph>,
+    loginLink: <LoginLink />,
   },
 };

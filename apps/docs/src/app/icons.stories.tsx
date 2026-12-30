@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import { ThemedIcon } from '@amangalvedhekar/components';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentType } from 'react';
@@ -40,7 +41,6 @@ const iconComponents = Object.fromEntries(
 
 const iconNames = icons.map(({ name }) => name);
 
-const getIconColor = (theme: unknown) => (theme === 'dark' ? '#f8fafc' : '#111827');
 const getLabelColor = (theme: unknown) => (theme === 'dark' ? '#cbd5e1' : '#374151');
 const getBorderColor = (theme: unknown) => (theme === 'dark' ? '#334155' : '#d1d5db');
 
@@ -67,10 +67,9 @@ const IconsGallery = ({ theme }: { theme: unknown }) => (
           padding: 16,
         }}
       >
-        <Component
-          color={getIconColor(theme)}
+        <ThemedIcon
+          icon={Component}
           height={32}
-          stroke={getIconColor(theme)}
           width={32}
         />
         <span style={{ color: getLabelColor(theme), fontFamily: 'sans-serif', fontSize: 12 }}>
@@ -83,7 +82,6 @@ const IconsGallery = ({ theme }: { theme: unknown }) => (
 
 const SelectedIcon = ({ color, height, icon, theme, width }: IconStoryArgs & { theme: unknown }) => {
   const Component = iconComponents[icon] ?? iconComponents[iconNames[0]];
-  const resolvedColor = color ?? getIconColor(theme);
 
   if (!Component) {
     return null;
@@ -99,7 +97,7 @@ const SelectedIcon = ({ color, height, icon, theme, width }: IconStoryArgs & { t
         padding: 24,
       }}
     >
-      <Component color={resolvedColor} height={height} stroke={resolvedColor} width={width} />
+      <ThemedIcon icon={Component} color={color} height={height} width={width} />
       <span style={{ color: getLabelColor(theme), fontFamily: 'sans-serif', fontSize: 12 }}>
         {icon}
       </span>
@@ -177,10 +175,10 @@ export const Selected: Story = {
         transform: (_code: string, context: { args: IconStoryArgs }) => {
           const icon = context.args.icon;
 
-          return `import { ${icon} } from '@amangalvedhekar/components';
+          return `import { ${icon}, ThemedIcon } from '@amangalvedhekar/components';
 
 export const Example = () => (
-  <${icon} color="currentColor" height={24} width={24} />
+  <ThemedIcon icon={${icon}} height={24} width={24} />
 );`;
         },
       },

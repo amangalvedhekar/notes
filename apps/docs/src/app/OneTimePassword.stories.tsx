@@ -68,6 +68,13 @@ export const Invalid: Story = {
   },
 };
 
+export const Confirmed: Story = {
+  args: {
+    successMessage: 'OTP confirmed',
+    value: '123456',
+  },
+};
+
 export const FourDigitCode: Story = {
   args: {
     helperText: 'Enter your 4-digit recovery code',

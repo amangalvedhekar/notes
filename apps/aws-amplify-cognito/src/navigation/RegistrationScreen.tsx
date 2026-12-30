@@ -1,4 +1,4 @@
-import { Registration } from '@amangalvedhekar/components';
+import { Paragraph, Registration } from '@amangalvedhekar/components';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from './types';
 
@@ -13,6 +13,9 @@ export const RegistrationScreen = ({
   <Registration
     heading="Registration"
     subheading="Create an account"
+    loginLink={
+      <Paragraph onPress={() => navigation.navigate('Login')}>Log in</Paragraph>
+    }
     onConfirmationRequired={(username) =>
       navigation.navigate('OneTimePassword', { username })
     }

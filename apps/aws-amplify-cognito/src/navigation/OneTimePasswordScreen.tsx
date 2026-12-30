@@ -34,12 +34,14 @@ export const OneTimePasswordScreen = ({
 }: OneTimePasswordScreenProps) => {
   const [code, setCode] = useState('');
   const [errorMessage, setErrorMessage] = useState<string>();
+  const [isConfirmed, setIsConfirmed] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { completeAutoSignIn, confirmUser } = useAuth();
   const { username } = route.params;
 
   const onSubmit = async (confirmationCode: string) => {
     setErrorMessage(undefined);
+    setIsConfirmed(false);
     setIsSubmitting(true);
 
     try {
@@ -54,6 +56,8 @@ export const OneTimePasswordScreen = ({
         throw new Error('Auto sign-in is not available.');
       }
 
+      setIsConfirmed(true);
+
       const signInResult = await completeAutoSignIn();
 
       if (!signInResult.isSignedIn) {
@@ -61,6 +65,7 @@ export const OneTimePasswordScreen = ({
       }
 
     } catch (error: unknown) {
+      setIsConfirmed(false);
       setErrorMessage(getConfirmationErrorMessage(error));
     } finally {
       setIsSubmitting(false);
@@ -78,8 +83,10 @@ export const OneTimePasswordScreen = ({
         onChangeText={(value) => {
           setCode(value);
           setErrorMessage(undefined);
+          setIsConfirmed(false);
         }}
         onSubmit={onSubmit}
+        successMessage={isConfirmed ? 'OTP confirmed' : undefined}
         value={code}
       />
     </YStack>

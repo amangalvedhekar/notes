@@ -5,5 +5,5 @@ import App from '../src/App';
 
 it('renders correctly', async () => {
   render(<App />);
-  expect(await screen.findByText('Email')).toBeVisible();
+  expect(await screen.findByText('Welcome back')).toBeVisible();
 });

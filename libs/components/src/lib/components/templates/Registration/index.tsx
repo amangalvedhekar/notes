@@ -1,8 +1,9 @@
+import { ThemedIcon } from '../../atoms/ThemedIcon';
 //#region Imports
 import { useState } from 'react';
 import { ScrollView } from 'react-native';
-import { H2, H1, YStack } from 'tamagui';
-import { Button, Checkbox, Paragraph } from '../../atoms';
+import { H2, H1 } from 'tamagui';
+import { Button, Checkbox, Paragraph, YStack, } from '../../atoms';
 import { Hide, Lock, Profile, Show, Unlock } from '../../icons';
 import { InputWithLabel } from '../../molecules';
 import { LiveValidation } from '../LiveValidation';
@@ -24,6 +25,7 @@ export const Registration = ({
   heading,
   subheading,
   onConfirmationRequired,
+  loginLink,
 }: RegistrationProps) => {
   //#region State
   const [values, setValues] = useState<FormValues>(initialValues);
@@ -105,7 +107,7 @@ export const Registration = ({
       contentContainerStyle={{ margin: 8, paddingBottom: 24, paddingTop: top }}
       style={{ width: '100%' }}
     >
-      <YStack flex={1} justifyContent="space-between">
+      <YStack flexGrow={1} justifyContent="space-between">
         <YStack gap="$1">
           {typeof heading === 'string' ? (
             <H1 testID={registrationIds.title} color="purple">
@@ -128,7 +130,7 @@ export const Registration = ({
             enablesReturnKeyAutomatically
             id={registrationIds.emailInput}
             testID={registrationIds.emailInput}
-            leftIcon={<Profile />}
+            leftIcon={<ThemedIcon icon={Profile} />}
             value={values.email}
             onChangeText={(value) => setField('email', value)}
             onBlur={() => touchField('email')}
@@ -144,8 +146,8 @@ export const Registration = ({
             testID={registrationIds.passwordInput}
             size="$6"
             placeholder="password"
-            leftIcon={showPassword ? <Unlock /> : <Lock />}
-            rightIcon={showPassword ? <Show /> : <Hide />}
+            leftIcon={showPassword ? <ThemedIcon icon={Unlock} /> : <ThemedIcon icon={Lock} />}
+            rightIcon={showPassword ? <ThemedIcon icon={Show} /> : <ThemedIcon icon={Hide} />}
             onRightIconPress={() => setShowPassword((prev) => !prev)}
             value={values.password}
             onChangeText={(value) => setField('password', value)}
@@ -165,8 +167,8 @@ export const Registration = ({
             testID={registrationIds.confirmPasswordInput}
             placeholder="confirm password"
             size="$6"
-            leftIcon={showConfirmPassword ? <Unlock /> : <Lock />}
-            rightIcon={showConfirmPassword ? <Show /> : <Hide />}
+            leftIcon={showConfirmPassword ? <ThemedIcon icon={Unlock} /> : <ThemedIcon icon={Lock} />}
+            rightIcon={showConfirmPassword ? <ThemedIcon icon={Show} /> : <ThemedIcon icon={Hide} />}
             onRightIconPress={() => setShowConfirmPassword((prev) => !prev)}
             value={values.confirmPassword}
             onChangeText={(value) => setField('confirmPassword', value)}
@@ -214,6 +216,15 @@ export const Registration = ({
           >
             Register
           </Button>
+          {loginLink ? (
+            <Paragraph
+              testID={registrationIds.loginPrompt}
+              marginHorizontal="$2"
+              textAlign="center"
+            >
+              Already have an account? {loginLink}
+            </Paragraph>
+          ) : null}
         </YStack>
       </YStack>
     </ScrollView>

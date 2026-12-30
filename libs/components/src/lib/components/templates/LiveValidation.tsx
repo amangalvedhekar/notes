@@ -1,7 +1,6 @@
 import { Square, XStack, YStack } from 'tamagui';
 import { FeedbackMessage } from '../molecules';
 import type { FeedbackMessageBase } from '../molecules';
-import { Fragment } from 'react';
 
 export type LiveValidationItem = FeedbackMessageBase & {
   isValid: boolean;
@@ -24,9 +23,9 @@ export const LiveValidation = ({
   }
 
   return (
-    <Fragment>
+    <YStack gap="$2" marginHorizontal="$2" marginVertical="$3">
       {showProgressBar ? (
-        <XStack flex={1} margin="$2">
+        <XStack flex={1}>
           {items.map((item) => (
             <XStack key={item.key} flex={1 / items.length}>
               <Square
@@ -42,13 +41,13 @@ export const LiveValidation = ({
       ) : null}
 
       {items.map(({ key, isValid, ...item }) => (
-        <YStack key={key} flex={1} margin="$2">
+        <YStack key={key}>
           <FeedbackMessage
             {...item}
             type={isValid ? 'success' : 'error'}
           />
         </YStack>
       ))}
-    </Fragment>
+    </YStack>
   );
 };

@@ -1,10 +1,44 @@
 import * as React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import App from '../src/App';
+import {
+  AuthContext,
+  Registration,
+  ThemeProvider,
+} from '@amangalvedhekar/components';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+const authContextValue = {
+  register: jest.fn(),
+  logIn: jest.fn(),
+  confirmUser: jest.fn(),
+  completeAutoSignIn: jest.fn(),
+  logout: jest.fn(),
+  passwordResetRequest: jest.fn(),
+  passwordResetConfirmation: jest.fn(),
+  isAuthLoading: false,
+  isSignedIn: false,
+  username: null,
+};
+
+const renderRegistration = () =>
+  render(
+    <SafeAreaProvider
+      initialMetrics={{
+        frame: { x: 0, y: 0, width: 390, height: 844 },
+        insets: { top: 0, right: 0, bottom: 0, left: 0 },
+      }}
+    >
+      <ThemeProvider defaultTheme="light">
+        <AuthContext.Provider value={authContextValue}>
+          <Registration heading="Registration" subheading="Create an account" />
+        </AuthContext.Provider>
+      </ThemeProvider>
+    </SafeAreaProvider>
+  );
 
 describe('Registration password validation', () => {
   it('shows all password requirements including minimum length and digit', async () => {
-    render(<App />);
+    renderRegistration();
 
     fireEvent.changeText(await screen.findByPlaceholderText('password'), 'Pass!');
 
@@ -26,7 +60,7 @@ describe('Registration password validation', () => {
   });
 
   it('rejects a password that is missing a digit', async () => {
-    render(<App />);
+    renderRegistration();
 
     const passwordInput = await screen.findByPlaceholderText('password');
 

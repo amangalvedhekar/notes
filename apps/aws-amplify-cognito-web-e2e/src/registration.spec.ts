@@ -90,6 +90,12 @@ test('requires confirm password to match', async ({ page }) => {
     password: validPassword,
     confirmPassword: 'WrongPass1!',
   });
+  // Blur validation inserts a message above the checkbox. Wait for that layout
+  // change before starting the checkbox's pointer interaction.
+  await page.getByLabel('Confirm Password').blur();
+  await expect(
+    page.getByText('Confirm password must match password'),
+  ).toBeVisible();
   await page.getByRole('checkbox', { name: 'Terms of Service' }).check();
   await page.getByRole('button', { name: 'Register' }).click();
 

@@ -12,6 +12,7 @@ export const registrationIds = {
   acceptedLegalError: 'registration-accepted-legal-error',
   serverError: 'registration-server-error',
   submitButton: 'registration-submit-button',
+  loginPrompt: 'registration-login-prompt',
   passwordRules: {
     minLength: 'password-min-length',
     uppercase: 'password-uppercase',

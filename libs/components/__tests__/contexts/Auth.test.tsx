@@ -1,4 +1,9 @@
-import { render, screen, userEvent } from '@testing-library/react-native';
+import {
+  render,
+  renderAsync,
+  screen,
+  userEvent,
+} from '@testing-library/react-native';
 import * as Auth from 'aws-amplify/auth';
 import { AuthProvider, Button, ThemeProvider, useAuth } from '../../src';
 
@@ -72,8 +77,8 @@ describe('Auth Context', () => {
       .mockResolvedValue({ userId: '', username: '' });
   });
 
-  it('renders without crashing', () => {
-    render(<ComponentUnderTest />);
+  it('renders without crashing', async () => {
+    await renderAsync(<ComponentUnderTest />);
     expect(screen.getByText('Press Me')).toBeTruthy();
   });
 

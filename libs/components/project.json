@@ -1,6 +1,9 @@
 {
   "name": "@amangalvedhekar/components",
   "targets": {
+    "typecheck": {
+      "dependsOn": ["^build", "build"]
+    },
     "build": {
       "executor": "nx:run-commands",
       "dependsOn": ["^build"],

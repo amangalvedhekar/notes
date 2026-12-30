@@ -122,7 +122,7 @@ export const Login = ({
           ) : null}
           <Button
             testID={loginIds.submitButton}
-            marginHorizontal="$2"
+            margin="$2"
             borderRadius="$8"
             size="$6"
             onPress={onSubmit}

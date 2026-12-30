@@ -106,7 +106,7 @@ export const Registration = ({
       contentContainerStyle={{ margin: 8, paddingBottom: 24, paddingTop: top }}
       style={{ width: '100%' }}
     >
-      <YStack flex={1} justifyContent="space-between">
+      <YStack flexGrow={1} justifyContent="space-between">
         <YStack gap="$1">
           {typeof heading === 'string' ? (
             <H1 testID={registrationIds.title} color="purple">

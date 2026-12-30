@@ -3,7 +3,7 @@
 ## Following are the features that this app will demonstrate:
 
 - [x] Registration
-- [ ] Login
+- [x] Login
 - [ ] Forgot Password
 - [x] Logout
 - [ ] AWS CDK setup for Cognito

@@ -1,8 +1,10 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Paragraph, useAuth, YStack } from '@amangalvedhekar/components';
+import { ForgotPasswordScreen } from './ForgotPasswordScreen';
 import { OneTimePasswordScreen } from './OneTimePasswordScreen';
 import { RegistrationScreen } from './RegistrationScreen';
+import { LoginScreen } from './LoginScreen';
 import { WelcomeScreen } from './WelcomeScreen';
 import type { RootStackParamList } from './types';
 
@@ -26,6 +28,11 @@ export const RootNavigator = () => {
           <Stack.Screen name="Welcome" component={WelcomeScreen} />
         ) : (
           <>
+            <Stack.Screen name="Login" component={LoginScreen} />
+            <Stack.Screen
+              name="ForgotPassword"
+              component={ForgotPasswordScreen}
+            />
             <Stack.Screen
               name="Registration"
               component={RegistrationScreen}

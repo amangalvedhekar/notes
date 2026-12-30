@@ -126,8 +126,51 @@ describe('Auth Context', () => {
     await user.press(element);
 
     expect(mockedSignIn).toHaveBeenCalledTimes(1);
-    expect(mockedSignIn).toHaveBeenCalledWith({ username: '', password: '' });
+    expect(mockedSignIn).toHaveBeenCalledWith({
+      username: '',
+      password: '',
+      options: { authFlowType: 'USER_PASSWORD_AUTH' },
+    });
     expect(mockedGetCurrentUser).toHaveBeenCalledTimes(2);
+  });
+
+  it('uses the registration password flow when logging in again after logout', async () => {
+    const user = userEvent.setup();
+    const mockedSignIn = jest.fn().mockResolvedValue({
+      isSignedIn: true,
+      nextStep: { signInStep: 'DONE' },
+    });
+    const mockedSignOut = jest.fn().mockResolvedValue(undefined);
+    (Auth as jest.Mocked<typeof Auth>).signIn = mockedSignIn;
+    (Auth as jest.Mocked<typeof Auth>).signOut = mockedSignOut;
+
+    const renderTrigger = (triggerType: TriggerType) => (
+      <ThemeProvider defaultTheme="dark">
+        <AuthProvider>
+          <Trigger
+            triggerType={triggerType}
+            username="person@example.com"
+            password="Example-password-123!"
+          />
+        </AuthProvider>
+      </ThemeProvider>
+    );
+    const { rerenderAsync } = await renderAsync(renderTrigger('logIn'));
+    await user.press(screen.getByTestId('test-button'));
+    await rerenderAsync(renderTrigger('logout'));
+    await user.press(screen.getByTestId('test-button'));
+    await rerenderAsync(renderTrigger('logIn'));
+    await user.press(screen.getByTestId('test-button'));
+
+    expect(mockedSignOut).toHaveBeenCalledTimes(1);
+    expect(mockedSignIn).toHaveBeenCalledTimes(2);
+    for (const call of mockedSignIn.mock.calls) {
+      expect(call[0]).toEqual({
+        username: 'person@example.com',
+        password: 'Example-password-123!',
+        options: { authFlowType: 'USER_PASSWORD_AUTH' },
+      });
+    }
   });
 
   it('calls confirmSignUp from amplify when confirmUser is called', async () => {

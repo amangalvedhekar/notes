@@ -82,7 +82,16 @@ const AuthProvider = ({children}: AuthContextType) => {
   }, []);
 
   const logIn: AuthProviderProps['logIn'] = (input) =>
-    runSignIn(() => signIn(input));
+    runSignIn(() =>
+      signIn({
+        ...input,
+        options: {
+          ...input.options,
+          // Keep returning-user login consistent with registration auto sign-in.
+          authFlowType: 'USER_PASSWORD_AUTH',
+        },
+      })
+    );
 
   const register = async ({username, password}: CreateUserProps) => {
     try {

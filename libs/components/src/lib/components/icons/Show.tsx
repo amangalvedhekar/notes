@@ -4,6 +4,7 @@ export const Show = ({height=24, width=24, ...rest}:SvgProps) => (
   <Svg
     width={width}
     height={height}
+    fill="currentColor"
     viewBox="0 0 37.519 37.519"
     {...rest}
   >

@@ -1,4 +1,5 @@
 import {Checkbox as TamaguiCheckBox, CheckboxProps, } from 'tamagui';
+import { ThemedIcon } from './ThemedIcon';
 import { Check } from '../icons';
 import { Label } from './Label';
 import { XStack } from './XStack';
@@ -15,7 +16,7 @@ export const Checkbox = ({
     <XStack gap="$2" alignItems="center">
       <TamaguiCheckBox id={id} {...rest}>
         <TamaguiCheckBox.Indicator>
-          <Check />
+          <ThemedIcon icon={Check} />
         </TamaguiCheckBox.Indicator>
       </TamaguiCheckBox>
       <Label htmlFor={id} size="$4" fontWeight="bold">

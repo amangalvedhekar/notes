@@ -1,3 +1,4 @@
+import { ThemedIcon } from '../../atoms/ThemedIcon';
 import { useState } from 'react';
 import { ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -105,8 +106,8 @@ export const ForgotPassword = ({
             testID={forgotPasswordIds.passwordInput}
             size="$6"
             placeholder="new password"
-            leftIcon={showPassword ? <Unlock /> : <Lock />}
-            rightIcon={showPassword ? <Show /> : <Hide />}
+            leftIcon={showPassword ? <ThemedIcon icon={Unlock} /> : <ThemedIcon icon={Lock} />}
+            rightIcon={showPassword ? <ThemedIcon icon={Show} /> : <ThemedIcon icon={Hide} />}
             onRightIconPress={() => setShowPassword((previous) => !previous)}
             value={values.password}
             onChangeText={(value) => setField('password', value)}
@@ -126,8 +127,8 @@ export const ForgotPassword = ({
             testID={forgotPasswordIds.confirmPasswordInput}
             size="$6"
             placeholder="confirm password"
-            leftIcon={showConfirmPassword ? <Unlock /> : <Lock />}
-            rightIcon={showConfirmPassword ? <Show /> : <Hide />}
+            leftIcon={showConfirmPassword ? <ThemedIcon icon={Unlock} /> : <ThemedIcon icon={Lock} />}
+            rightIcon={showConfirmPassword ? <ThemedIcon icon={Show} /> : <ThemedIcon icon={Hide} />}
             onRightIconPress={() =>
               setShowConfirmPassword((previous) => !previous)
             }

@@ -6,3 +6,4 @@ export * from './YStack';
 export * from './Paragraph';
 export * from './Icon';
 export * from './Checkbox';
+export * from './ThemedIcon';

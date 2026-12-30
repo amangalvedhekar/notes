@@ -1,3 +1,4 @@
+import { ThemedIcon } from '../../atoms/ThemedIcon';
 //#region Imports
 import { useState } from 'react';
 import { ScrollView } from 'react-native';
@@ -129,7 +130,7 @@ export const Registration = ({
             enablesReturnKeyAutomatically
             id={registrationIds.emailInput}
             testID={registrationIds.emailInput}
-            leftIcon={<Profile />}
+            leftIcon={<ThemedIcon icon={Profile} />}
             value={values.email}
             onChangeText={(value) => setField('email', value)}
             onBlur={() => touchField('email')}
@@ -145,8 +146,8 @@ export const Registration = ({
             testID={registrationIds.passwordInput}
             size="$6"
             placeholder="password"
-            leftIcon={showPassword ? <Unlock /> : <Lock />}
-            rightIcon={showPassword ? <Show /> : <Hide />}
+            leftIcon={showPassword ? <ThemedIcon icon={Unlock} /> : <ThemedIcon icon={Lock} />}
+            rightIcon={showPassword ? <ThemedIcon icon={Show} /> : <ThemedIcon icon={Hide} />}
             onRightIconPress={() => setShowPassword((prev) => !prev)}
             value={values.password}
             onChangeText={(value) => setField('password', value)}
@@ -166,8 +167,8 @@ export const Registration = ({
             testID={registrationIds.confirmPasswordInput}
             placeholder="confirm password"
             size="$6"
-            leftIcon={showConfirmPassword ? <Unlock /> : <Lock />}
-            rightIcon={showConfirmPassword ? <Show /> : <Hide />}
+            leftIcon={showConfirmPassword ? <ThemedIcon icon={Unlock} /> : <ThemedIcon icon={Lock} />}
+            rightIcon={showConfirmPassword ? <ThemedIcon icon={Show} /> : <ThemedIcon icon={Hide} />}
             onRightIconPress={() => setShowConfirmPassword((prev) => !prev)}
             value={values.confirmPassword}
             onChangeText={(value) => setField('confirmPassword', value)}

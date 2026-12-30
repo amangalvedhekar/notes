@@ -1,3 +1,4 @@
+import { ThemedIcon } from '@amangalvedhekar/components';
 /// <reference types="@storybook/react-native/metro-env" />
 
 import type { Meta, StoryObj } from '@storybook/react-native';
@@ -47,7 +48,6 @@ const iconComponents = Object.fromEntries(
 
 const iconNames = icons.map(({ name }) => name);
 
-const getIconColor = (theme: unknown) => (theme === 'dark' ? '#f8fafc' : '#111827');
 const getLabelColor = (theme: unknown) => (theme === 'dark' ? '#cbd5e1' : '#374151');
 const getBorderColor = (theme: unknown) => (theme === 'dark' ? '#334155' : '#d1d5db');
 
@@ -55,10 +55,9 @@ const IconsGallery = ({ theme }: { theme: unknown }) => (
   <ScrollView contentContainerStyle={styles.grid} style={styles.gallery}>
     {icons.map(({ name, Component }) => (
       <View key={name} style={[styles.item, { borderColor: getBorderColor(theme) }]}>
-        <Component
-          color={getIconColor(theme)}
+        <ThemedIcon
+          icon={Component}
           height={32}
-          stroke={getIconColor(theme)}
           width={32}
         />
         <Text style={[styles.label, { color: getLabelColor(theme) }]}>{name}</Text>
@@ -69,7 +68,6 @@ const IconsGallery = ({ theme }: { theme: unknown }) => (
 
 const SelectedIcon = ({ color, height, icon, theme, width }: IconStoryArgs & { theme: unknown }) => {
   const Component = iconComponents[icon] ?? iconComponents[iconNames[0]];
-  const resolvedColor = color ?? getIconColor(theme);
 
   if (!Component) {
     return null;
@@ -77,7 +75,7 @@ const SelectedIcon = ({ color, height, icon, theme, width }: IconStoryArgs & { t
 
   return (
     <View style={styles.selected}>
-      <Component color={resolvedColor} height={height} stroke={resolvedColor} width={width} />
+      <ThemedIcon icon={Component} color={color} height={height} width={width} />
       <Text style={[styles.label, { color: getLabelColor(theme) }]}>{icon}</Text>
     </View>
   );

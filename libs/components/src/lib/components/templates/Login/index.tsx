@@ -1,3 +1,4 @@
+import { ThemedIcon } from '../../atoms/ThemedIcon';
 import { useState } from 'react';
 import { ScrollView } from 'react-native';
 import { H1, H2 } from 'tamagui';
@@ -83,7 +84,7 @@ export const Login = ({
             enablesReturnKeyAutomatically
             id={loginIds.emailInput}
             testID={loginIds.emailInput}
-            leftIcon={<Profile />}
+            leftIcon={<ThemedIcon icon={Profile} />}
             value={values.email}
             onChangeText={(value) => setField('email', value)}
             onBlur={() => touchField('email')}
@@ -99,8 +100,8 @@ export const Login = ({
             testID={loginIds.passwordInput}
             size="$6"
             placeholder="password"
-            leftIcon={showPassword ? <Unlock /> : <Lock />}
-            rightIcon={showPassword ? <Show /> : <Hide />}
+            leftIcon={showPassword ? <ThemedIcon icon={Unlock} /> : <ThemedIcon icon={Lock} />}
+            rightIcon={showPassword ? <ThemedIcon icon={Show} /> : <ThemedIcon icon={Hide} />}
             onRightIconPress={() => setShowPassword((previous) => !previous)}
             value={values.password}
             onChangeText={(value) => setField('password', value)}

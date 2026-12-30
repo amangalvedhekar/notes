@@ -1,5 +1,5 @@
-import { ThemedIcon } from '@amangalvedhekar/components';
 /// <reference types="vite/client" />
+import { ThemedIcon } from '@amangalvedhekar/components';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentType } from 'react';

@@ -1,5 +1,5 @@
-import { ThemedIcon } from '@amangalvedhekar/components';
 /// <reference types="@storybook/react-native/metro-env" />
+import { ThemedIcon } from '@amangalvedhekar/components';
 
 import type { Meta, StoryObj } from '@storybook/react-native';
 import type { ComponentType } from 'react';
